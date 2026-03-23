@@ -4,8 +4,11 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Environment } from '@react-three/drei';
 import { Suspense } from 'react';
 import Scene from './Scene';
+import { useScrollY } from '@/hooks/useScrollY';
 
 export default function Canvas3D() {
+  const scrollY = useScrollY();
+
   return (
     <Canvas
       camera={{ position: [0, 0, 5], fov: 45 }}
@@ -13,19 +16,13 @@ export default function Canvas3D() {
       gl={{ antialias: true, alpha: true }}
     >
       <Suspense fallback={null}>
-        {/* Iluminación de ambiente suave */}
         <ambientLight intensity={0.5} />
-
-        {/* Luz puntual direccional */}
         <pointLight position={[10, 10, 10]} intensity={1.5} />
-
-        {/* Escena principal */}
-        <Scene />
-
-        {/* Mapa de entorno (reflejo suave) */}
+        
+        {/* Pasar scrollY a Scene */}
+        <Scene scrollY={scrollY} />
+        
         <Environment preset="dawn" />
-
-        {/* Controles interactivos */}
         <OrbitControls
           enableZoom={true}
           enablePan={true}
